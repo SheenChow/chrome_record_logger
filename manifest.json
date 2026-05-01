@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Baidu Input Logger",
+  "version": "1.0.0",
+  "description": "记录百度页面输入框中的关键词并输出到控制台",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.baidu.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.baidu.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
